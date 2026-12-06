@@ -1,1 +1,9 @@
 node_modules
+
+# Salida de build: la genera GitHub Actions en el deploy (no se versiona)
+dist/
+
+# Generado por Astro dev/build
+.astro/
+
+.DS_Store
