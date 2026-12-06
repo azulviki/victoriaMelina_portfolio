@@ -22,11 +22,19 @@
 
   html {
     scroll-behavior: smooth;
+    /* Sin rebote elástico ni pull-to-refresh: en Android Chrome eso se
+       siente como un tirón y mueve la barra del navegador. */
+    overscroll-behavior-y: none;
   }
 
   body {
     /* Nota: Asegúrate de tener 'bg' definido en tu tailwind.config.mjs, sino usa bg-[#080810] */
-    @apply bg-bg text-snow font-sans overflow-x-hidden;
+    @apply bg-bg text-snow font-sans;
+    /* overflow-x: clip en vez de hidden: hidden convierte el body en un
+       contenedor de scroll y en Android eso pelea con el scroll del html
+       (la barra del navegador sube y baja de golpe). clip recorta igual
+       pero sin crear un scroller. */
+    overflow-x: clip;
   }
 
   a {
@@ -159,22 +167,25 @@
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 🚀 Efecto Hover: Animación hacia arriba y cambio de color al de la tagline */
-.hero-tool-item:hover {
-  /* 🎨 Toma el color exacto de tu #hero-tagline (var(--blue)) */
-  color: var(--violet) !important; 
-  
-  /* ⬆️ Se desplaza elegantemente hacia arriba */
-  transform: translateY(-6px); 
-}
-
 /* Sobre mí / Contacto: mismo color de reposo y hover que el H1 */
 .hero-nav-link {
   color: var(--color-brand-dark) !important;
 }
 
-.hero-nav-link:hover {
-  color: var(--color-brand-light) !important;
+/* ⚠️ TODOS los efectos hover del hero van SOLO para punteros reales
+   (mouse/trackpad). En pantalla táctil Chrome deja el :hover "pegado"
+   al tocar, y eso hacía que el texto saltara / se expandiera mientras
+   se interactuaba con las partículas. */
+@media (hover: hover) and (pointer: fine) {
+  /* 🚀 Hover: se eleva y cambia de color */
+  .hero-tool-item:hover {
+    color: var(--violet) !important;
+    transform: translateY(-6px);
+  }
+
+  .hero-nav-link:hover {
+    color: var(--color-brand-light) !important;
+  }
 }
 
 /* ==========================================================================
@@ -198,8 +209,10 @@
   transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero-tag-item:hover {
-  color: var(--violet);
+@media (hover: hover) and (pointer: fine) {
+  .hero-tag-item:hover {
+    color: var(--violet);
+  }
 }
 
 .hero-tag-item {
@@ -256,9 +269,11 @@
   transition: letter-spacing 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
 }
 
-#hero-alias:hover {
-  letter-spacing: 0.45em;
-  color: var(--color-brand-light);
+@media (hover: hover) and (pointer: fine) {
+  #hero-alias:hover {
+    letter-spacing: 0.45em;
+    color: var(--color-brand-light);
+  }
 }
 
 /* Tagline Config */
@@ -267,8 +282,10 @@
   transition: letter-spacing 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
 }
 
-#hero-tagline:hover {
-  color: var(--color-brand-light);
+@media (hover: hover) and (pointer: fine) {
+  #hero-tagline:hover {
+    color: var(--color-brand-light);
+  }
 }
 
 @media (min-width: 768px) {
@@ -277,17 +294,20 @@
   .hero-tool-item { letter-spacing: -0.01em; }
   .hero-tag-item { letter-spacing: -0.02em; }
 
-  /* ⚡ REACCIÓN EN CADENA: Al hacer hover en tagline, todo se expande en sincronía */
-  #hero-tagline:hover {
-    letter-spacing: 0.18em;
-  }
-  
-  #hero-tagline:hover ~ #hero-tools .hero-tool-item {
-    letter-spacing: 0.18em;
-  }
+  /* ⚡ REACCIÓN EN CADENA: Al hacer hover en tagline, todo se expande en sincronía
+     (solo con puntero real; en táctil esto era lo que movía el texto) */
+  @media (hover: hover) and (pointer: fine) {
+    #hero-tagline:hover {
+      letter-spacing: 0.18em;
+    }
 
-  #hero-tagline:hover ~ #hero-tags .hero-tag-item {
-    letter-spacing: 0.15em;
+    #hero-tagline:hover ~ #hero-tools .hero-tool-item {
+      letter-spacing: 0.18em;
+    }
+
+    #hero-tagline:hover ~ #hero-tags .hero-tag-item {
+      letter-spacing: 0.15em;
+    }
   }
 }
 
@@ -296,19 +316,23 @@
   transition: letter-spacing 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#hero-eyebrow.hero-spread:hover {
-  letter-spacing: 0.30em;
-  transform: translateY(-4px);
-}
-
-@media (min-width: 768px) {
+@media (hover: hover) and (pointer: fine) {
   #hero-eyebrow.hero-spread:hover {
-    letter-spacing: 0.50em;
+    letter-spacing: 0.30em;
+    transform: translateY(-4px);
+  }
+
+  @media (min-width: 768px) {
+    #hero-eyebrow.hero-spread:hover {
+      letter-spacing: 0.50em;
+    }
   }
 }
 
 .hero-bottom-block {
-  pointer-events: auto !important;
+  /* Sin !important: cuando el contenedor tiene pointer-events:none
+     (texto aún no revelado en mobile) los hijos tampoco capturan toques. */
+  pointer-events: auto;
 }
 
 .btn-hero::before {

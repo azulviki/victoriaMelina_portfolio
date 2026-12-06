@@ -412,7 +412,7 @@ import ScrollToTopArrow from './ScrollToTopArrow.astro';
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow: hidden; /* antes: hidden */
   background: transparent !important;
 }
@@ -428,12 +428,12 @@ import ScrollToTopArrow from './ScrollToTopArrow.astro';
   max-width: 1920px;
   overflow: hidden;
   position: relative;
-  height: calc(100dvh - 72px - 65px); /* deja lugar a la flecha */
+  height: calc(100svh - 72px - 65px); /* deja lugar a la flecha */
 }
 
 @media (min-width: 768px) {
   #works-track-wrapper {
-    height: calc(100dvh - 72px - 95px); /* py-10 es más grande en desktop */
+    height: calc(100svh - 72px - 95px); /* py-10 es más grande en desktop */
   }
 }
 
@@ -535,8 +535,8 @@ import ScrollToTopArrow from './ScrollToTopArrow.astro';
   
   aspect-ratio: auto !important;      
   
-  height: 68dvh !important;    
-  max-height: 68dvh !important;
+  height: 68svh !important;    
+  max-height: 68svh !important;
   
   border-radius: 1rem;        
   overflow: hidden;
@@ -676,8 +676,8 @@ import ScrollToTopArrow from './ScrollToTopArrow.astro';
   }
 
   .slide-video {
-    height: 75dvh !important;    
-    max-height: 75dvh !important;
+    height: 75svh !important;    
+    max-height: 75svh !important;
     flex-shrink: 1 !important;
     min-height: 0 !important;
   }

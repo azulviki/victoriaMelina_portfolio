@@ -10,7 +10,7 @@ interface Props {
 }
 
 const {
-  title = 'Victoria Melina — VJ Bluh',
+  title = 'Victoria Melina — NIJI VJ',
   description = 'Realizadora multimedial - After Effects | TouchDesigner | Resolume',
 } = Astro.props;
 ---
@@ -47,12 +47,14 @@ const {
     <link rel="manifest" href="/images/site.webmanifest">
 
     <style>
-      #globalParticlesCanvas {
+      /* ⚠️ Nada de 100vh / 100dvh acá: dvh cambia cada vez que la barra del
+   navegador se oculta y eso re-layoutea la página entera (el "tirón" de
+   la barra en Android). Con inset:0 + 100% el canvas queda clavado. */
+#globalParticlesCanvas {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh; /* se ajusta al viewport real, evita el salto de la barra */
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
   background: #000;
@@ -135,8 +137,10 @@ const {
     
 
 function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
+  // clientWidth/clientHeight: la caja CSS real del canvas. No depende de la
+  // barra del navegador, así que no se re-dimensiona al scrollear en Android.
+  W = canvas.width = canvas.clientWidth || window.innerWidth;
+  H = canvas.height = canvas.clientHeight || window.innerHeight;
 }
 
 let lastW = window.innerWidth;
