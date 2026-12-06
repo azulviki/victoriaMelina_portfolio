@@ -2,7 +2,9 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    # master es la rama por defecto del repo y main la de trabajo:
+    # cualquier push a cualquiera de las dos publica en Pages.
+    branches: [ main, master ]
 
 permissions:
   contents: read
