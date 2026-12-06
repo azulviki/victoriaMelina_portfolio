@@ -1,3 +1,3 @@
-# Victoria Melina — VJ Bluh
+# Victoria Melina — NIJI VJ
 ## Personal site — Astro + React + Tailwind + GSAP
 
