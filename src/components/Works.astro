@@ -1,399 +1,141 @@
 ---
 // src/components/Works.astro
+// Galería "sala de proyección": un escenario grande con la pieza activa,
+// un índice de texto a la derecha y un riel de miniaturas abajo.
+// El contenido vive en src/data/works.ts (26 piezas).
 import ScrollToTopArrow from './ScrollToTopArrow.astro';
+import { works } from '@/data/works';
+
+const filters = [
+  { id: 'all', label: 'Todo' },
+  { id: 'motion', label: 'Motion' },
+  { id: 'live', label: 'Live' },
+  { id: 'sound', label: 'Sonido' },
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+// mejor calidad disponible por video (se calculó una vez y vive en works.ts)
+const thumbBig = (id: string, q = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 ---
 
-<section id="works-section" class="relative w-full overflow-hidden">
-  <div id="works-track-wrapper" class="relative w-full overflow-hidden">
+<section id="works-section" class="works-section" aria-labelledby="works-heading">
+  <div class="works-shell">
 
-    <div id="works-track" class="flex h-full will-change-transform" style="width: max-content;">
+    <header class="works-head">
+      <h2 id="works-heading" class="works-eyebrow">Trabajos</h2>
 
-      <article class="work-slide" data-tool="touchdesigner" data-category="motion" data-index="0">
-         <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="Ix10dOGvCpU">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/Ix10dOGvCpU/hqdefault.jpg" alt="Una araña" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Touchdesigner</p>
-            <h2 class="slide-title">Una araña</h2>
-            <p class="slide-desc">Composición hecha en Touchdesigner con audioreactividad.</p>
-          </div>
+      <div class="works-filterbar">
+        <div id="works-chip" class="works-chip" hidden>
+          <span id="works-chip-label"></span>
+          <button id="works-chip-clear" type="button" aria-label="Quitar filtro">✕</button>
         </div>
-      </article>
- 
-      <article class="work-slide" data-tool="touchdesigner,ableton" data-category="motion,sound" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="9Lqg5VdWMFc">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/9Lqg5VdWMFc/hqdefault.jpg" alt="Una copa" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Touchdesigner / Ableton Live</p>
-            <h2 class="slide-title">Una copa</h2>
-            <p class="slide-desc">Composición hecha en Touchdesigner con audioreactividad relacionada en tiempo real a Ableton Live.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="touchdesigner" data-category="motion" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="U5XtiDK3hv4">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/U5XtiDK3hv4/hqdefault.jpg" alt="Rosa" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Touchdesigner</p>
-            <h2 class="slide-title">Rosa</h2>
-            <p class="slide-desc">Hecho en Touchdesigner con audioreactividad.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="touchdesigner" data-category="motion" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="2s-LoqNWHKA">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/2s-LoqNWHKA/hqdefault.jpg" alt="Avión de papel" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Touchdesigner</p>
-            <h2 class="slide-title">Avión de papel</h2>
-            <p class="slide-desc">Material grabado por mí en Buenos Aires y en Mallín Ahogado, Patagonia Argentina, intervenido en Touchdesigner. La canción que provoca la audioreactividad se llama "Detrás de una flor" y es de Mueran Humanos.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="after-effects,ableton" data-category="motion,sound" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="cATGMBOnstg">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/cATGMBOnstg/hqdefault.jpg" alt="Collage Vivas" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">After Effects / Ableton Live</p>
-            <h2 class="slide-title">Collage Vivas</h2>
-            <p class="slide-desc">Collage digital realizado en After Effects con material de stock y fotos propias. El sonido fue grabado, compuesto y editado por mí con Ableton Live.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="after-effects" data-category="motion" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="DWfXcvkCjF0">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/DWfXcvkCjF0/hqdefault.jpg" alt="Ciencia al paso" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">After Effects</p>
-            <h2 class="slide-title">Ciencia al paso</h2>
-            <p class="slide-desc">Contenido propuesto por mí para las redes de c5n. Animación y edición.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="after-effects,ableton" data-category="motion,sound" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="E5MTgb11vRE">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/E5MTgb11vRE/hqdefault.jpg" alt="25/05/2026" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">After Effects / Ableton Live</p>
-            <h2 class="slide-title">25/05/2026</h2>
-            <p class="slide-desc">Animación de collage digital hecha para las redes de c5n.com. La música fue mezclada en Ableton Live y es un minué con una base de trap.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="after-effects,ableton" data-category="motion,sound" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="zf6KSBCjcOE">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/zf6KSBCjcOE/hqdefault.jpg" alt="17/10/2025" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">After Effects / Ableton Live</p>
-            <h2 class="slide-title">17/10/2025</h2>
-            <p class="slide-desc">Animación hecha para las redes de c5n.com.</p>
-          </div>
-        </div>
-      </article>
 
-      <article class="work-slide"  data-category="sound" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="FX_TTtfUeFw">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/FX_TTtfUeFw/hqdefault.jpg" alt="24/3/2026" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            
-            <h2 class="slide-title">Documental por el aniversario del 24M</h2>
-            <p class="slide-desc">Diseño sonoro.</p>
-          </div>
+        <div id="works-filters" class="works-filters" role="group" aria-label="Filtrar trabajos">
+          {filters.map((f) => (
+            <button
+              type="button"
+              class="works-filter"
+              data-filter={f.id}
+              aria-pressed={f.id === 'all' ? 'true' : 'false'}
+            >{f.label}</button>
+          ))}
         </div>
-      </article>
-
- 
-      <article class="work-slide" data-tool="ableton" data-category="sound" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="fcWhVXFErKk">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/fcWhVXFErKk/hqdefault.jpg" alt="Ocular Drift" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Ableton Live</p>
-            <h2 class="slide-title">Ocular Drift</h2>
-            <p class="slide-desc">Sonido compuesto para la realización de una de las piezas audiovisuales creadas por Esteban Podestá.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="4Yr3mRQXjAc">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/4Yr3mRQXjAc/hqdefault.jpg" alt="Triángulo" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Triángulo</h2>
-            <p class="slide-desc">Visuales en Resolume con audioreactividad. La música es de Ana Helder.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="bmroC1YxykA">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/bmroC1YxykA/hqdefault.jpg" alt="Bud" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Bud</h2>
-            <p class="slide-desc">Visuales en Resolume con audioreactividad. La música es de Bud Bunny.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume,touchdesigner" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="VJx96WePvO8">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/VJx96WePvO8/hqdefault.jpg" alt="N.O!" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena / Touchdesigner</p>
-            <h2 class="slide-title">N.O!</h2>
-            <p class="slide-desc">Operación de video, creación de contenido en Touchdesigner y mezcla con material de archivo para puesta en escena de la banda N.O! </p>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-slide" data-tool="resolume" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="qw1nFeT1ivI">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/qw1nFeT1ivI/hqdefault.jpg" alt="Desafío a la noche" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Desafío a la noche</h2>
-            <p class="slide-desc">Operación de video y creación de contenido visual para la obra de danza performática Desafío a la noche.</p>
-          </div>
-        </div>
-      </article>
-
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="glIZu9V3bZ8">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/glIZu9V3bZ8/hqdefault.jpg" alt="Triggear" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Triggear</h2>
-            <p class="slide-desc">Operación de video para la obra permormática "Triggear" de Damiana Poggi formato sitio específico en centro cultural Nuestros Hijos, ex ESMA.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="-lFkNd-_kS8">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/-lFkNd-_kS8/hqdefault.jpg" alt="Vicio y Fantasía" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Vicio y Fantasía</h2>
-            <p class="slide-desc">Operación de video para la fiesta Vicio y Fantasía en la sala inmersiva de U.House. </p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video">
-            <img src={`${import.meta.env.BASE_URL}images/20250411_222226.jpg`} alt="Operación Técnica" class="slide-photo" loading="lazy" />
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">U.House</h2>
-            <p class="slide-desc">Armado de contenido y operación técnica para la fiesta "Vicio y fantasía en la sala inmersiva de U.House.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="GL2Zo4gYW3M">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/GL2Zo4gYW3M/hqdefault.jpg" alt="Kalabrese" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Kalabrese</h2>
-            <p class="slide-desc">Operación de video y armado de contenido para DJ Kalabrese en la sala inmersiva de U.House. </p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="S54btWWHD0Y">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/S54btWWHD0Y/hqdefault.jpg" alt="U.House" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">U.House</h2>
-            <p class="slide-desc">Operación de video y armado de contenido para fiesta en la sala inmersiva de U.House. </p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video">
-            <img src={`${import.meta.env.BASE_URL}images/20250427_050315.jpg`} alt="Operación Técnica" class="slide-photo" loading="lazy" />
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">U.House</h2>
-            <p class="slide-desc">Armado de contenido y operación técnica para fiesta en la sala inmersiva de U.House.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="after-effects,resolume" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="oif1LGn_nKk">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/oif1LGn_nKk/hqdefault.jpg" alt="Framesi" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">After Effects / Resolume Arena</p>
-            <h2 class="slide-title">Framesi</h2>
-            <p class="slide-desc">Operación de video y creación del contenido para evento de la marca Framesi en la sala inmersiva de U.House.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="FXhqO5SlNKw">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/FXhqO5SlNKw/hqdefault.jpg" alt="Spotify" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Spotify</h2>
-            <p class="slide-desc">Operación de video y mapping para evento en Casa Spotify. </p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video">
-            <img src={`${import.meta.env.BASE_URL}images/20241209_185509.jpg`} alt="Operación Técnica" class="slide-photo" loading="lazy" />
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">Casa Spotify</h2>
-            <p class="slide-desc">Operación de video y mapping para evento en Casa Spotify. </p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="resolume" data-category="live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="wPkzm_w1RUY">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/wPkzm_w1RUY/hqdefault.jpg" alt="8M 2026" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">Resolume Arena</p>
-            <h2 class="slide-title">8M 2026</h2>
-            <p class="slide-desc">Mapeo de medianera en el contexto del Proyectorazo por el 8M.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="after-effects,resolume" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="8wfIIH8S3_k">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/8wfIIH8S3_k/hqdefault.jpg" alt="Acto de campaña" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">After Effects / Resolume Arena</p>
-            <h2 class="slide-title">Acto de campaña</h2>
-            <p class="slide-desc">Creación de contenido y operación de las pantallas para acto de campaña de Axel Kiciloff.</p>
-          </div>
-        </div>
-      </article>
- 
-      <article class="work-slide" data-tool="after-effects,resolume" data-category="motion,live" data-index="0">
-        <div class="slide-content flex flex-col items-center justify-start w-full h-full px-6 md:px-12 pt-8 box-border">
-          <div class="slide-video yt-facade" data-video-id="ECdrr-PC4aw">
-            <img class="yt-thumb" src="https://i.ytimg.com/vi/ECdrr-PC4aw/hqdefault.jpg" alt="Mermelada Indie" loading="lazy" />
-            <button class="yt-play-btn" aria-label="Reproducir video" type="button">▶</button>
-          </div>
-          <div class="slide-info">
-            <p class="slide-tool">After Effects / Resolume Arena</p>
-            <h2 class="slide-title">Mermelada Indie</h2>
-            <p class="slide-desc">Creación de contenido y operación de pantalla para el evento Mermelada Indie en El Emergente.</p>
-          </div>
-        </div>
-      </article>
-
-    </div> 
- 
-    <button id="works-prev" aria-label="Anterior" class="works-nav-btn absolute left-4 md:left-10 top-1/2 -translate-y-1/2 z-20">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <polyline points="20,6 10,16 20,26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-    <button id="works-next" aria-label="Siguiente" class="works-nav-btn absolute right-4 md:right-10 top-1/2 -translate-y-1/2 z-20">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <polyline points="12,6 22,16 12,26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-
-    <div id="works-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20"></div>
-
-    <div id="works-swipe-hint" class="md:hidden absolute inset-0 z-30 flex items-end justify-center pb-3 pointer-events-none opacity-0">
-      <div class="flex flex-col items-center gap-2">
-        <svg class="swipe-hint-icon" width="44" height="28" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M42 14H8M16 6l-8 8 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <p class="font-mono uppercase text-[0.7rem] tracking-[0.3em] text-white/70">Deslizá</p>
       </div>
+    </header>
+
+    <div class="works-stage">
+
+      <div id="works-frame" class="works-frame">
+
+        <div class="works-panels">
+          {works.map((w, i) => (
+            <div class="work-panel" data-i={i} data-active={i === 0 ? 'true' : 'false'} data-hidden="false">
+              {w.video ? (
+                <div class="work-facade" data-video={w.video} role="button" tabindex={0} aria-label={`Reproducir ${w.title}`}>
+                  <img
+                    class="work-thumb"
+                    src={thumbBig(w.video, w.thumb)}
+                    onerror={`this.onerror=null;this.src='${thumbSmall(w.video)}'`}
+                    alt={w.alt}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  <span class="work-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                  </span>
+                </div>
+              ) : (
+                <img
+                  class="work-thumb"
+                  src={`${import.meta.env.BASE_URL}${w.photo}`}
+                  alt={w.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </div>
+          ))}
+        </div>
+
+        <span id="works-ghost" class="works-ghost" aria-hidden="true">01</span>
+        <p id="works-cats" class="works-cats" aria-hidden="true"></p>
+
+        <button id="works-prev" class="works-arrow is-prev" type="button" aria-label="Pieza anterior">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polyline points="20,7 11,16 20,25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="works-next" class="works-arrow is-next" type="button" aria-label="Pieza siguiente">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polyline points="12,7 21,16 12,25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div id="works-empty" class="works-empty" hidden>
+          <p>Nada por acá todavía.</p>
+          <button type="button" id="works-empty-clear">Ver todo</button>
+        </div>
+      </div>
+
+      <div class="works-info">
+        <div class="works-texts">
+          {works.map((w, i) => (
+            <div class="info-item" data-i={i} data-active={i === 0 ? 'true' : 'false'} data-hidden="false">
+              <p class="info-tool">{w.tool || '—'}</p>
+              <h3 class="info-title">{w.title}</h3>
+              <p class="info-desc">{w.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="works-meta">
+          <p class="works-count">
+            <b id="works-cur">01</b><i>/</i><span id="works-total">{pad(works.length)}</span>
+          </p>
+          <div class="works-progress" role="presentation"><span id="works-progress-fill"></span></div>
+        </div>
+      </div>
+
     </div>
+
+    <nav id="works-rail" class="works-rail" aria-label="Piezas">
+      <ol class="works-rail-list">
+        {works.map((w, i) => (
+          <li class="rail-item" data-i={i} data-active={i === 0 ? 'true' : 'false'} data-hidden="false">
+            <button class="rail-btn" type="button" title={w.title} aria-label={`${pad(i + 1)} — ${w.title}`}>
+              <img
+                src={w.video ? thumbSmall(w.video) : `${import.meta.env.BASE_URL}${w.photo}`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="rail-num" aria-hidden="true">{pad(i + 1)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
 
   </div>
 
@@ -401,687 +143,842 @@ import ScrollToTopArrow from './ScrollToTopArrow.astro';
 </section>
 
 <style>
+  /* ══════════════════════════════════════════════════════════════════
+     GALERÍA — "sala de proyección"
+     Lenguaje: negro + violeta, tipografía ultralight, hairlines.
+     ══════════════════════════════════════════════════════════════════ */
 
-
-/* --- 1. SECCIÓN PRINCIPAL --- */
-#works-section {
-  position: relative;
-  z-index: 1;
-  padding: 2rem 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 100svh;
-  overflow: hidden; /* antes: hidden */
-  background: transparent !important;
-}
-
-/* --- 2. CONTENEDOR CON BLUR --- */
-#works-track-wrapper {
-  background: rgba(00, 00, 00, 0.55); 
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 1.5rem;
-  width: 99vw;
-  max-width: 1920px;
-  overflow: hidden;
-  position: relative;
-  height: calc(100svh - 72px - 65px); /* deja lugar a la flecha */
-}
-
-@media (min-width: 768px) {
-  #works-track-wrapper {
-    height: calc(100svh - 72px - 95px); /* py-10 es más grande en desktop */
-  }
-}
-
-/* --- 3. EL TRACK (Forzado a comportarse como una grilla rígida) --- */
-#works-track {
-  display: grid !important;
-  grid-auto-flow: column !important;
-  grid-auto-columns: 100% !important; 
-  height: 100% !important;
-  width: auto !important;
-}
-
-/* --- 4. EL SLIDE --- */
-.work-slide {
-  position: relative;
-  width: 100% !important;
-  height: 100% !important;
-  box-sizing: border-box !important;
-  
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  align-items: center !important;
-  
-  padding: 1.5rem 0.75rem 0 0.75rem !important; 
-  min-height: 0 !important;
-}
-
-.slide-photo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-}
-
-.work-slide[data-hidden="true"] {
-  display: none !important;
-}
-
-.slide-content {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-  height: 100% !important;
-  align-items: center !important;
-  min-height: 0 !important;
-}
-
-/* Facade de YouTube: solo se ve la miniatura + botón de play hasta que se hace click */
-  .yt-facade {
+  .works-section {
     position: relative;
+    z-index: 1;
     width: 100%;
-    height: 100%;
-    cursor: pointer;
-    background: #000;
-    overflow: hidden;
+    min-height: 100svh;
+    padding: clamp(3.5rem, 7vh, 6rem) 0 clamp(1.5rem, 3vh, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent;
   }
-  .yt-facade .yt-thumb {
+
+  .works-shell {
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 0 clamp(1.1rem, 5vw, 5.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.2vh, 1.75rem);
+  }
+
+  .works-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 0.9rem;
+  }
+
+  .works-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin: 0;
+  }
+
+  .works-filterbar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .works-filters {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 1.8vw, 1.7rem);
+  }
+
+  .works-filter {
+    position: relative;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.34);
+    background: none;
+    border: 0;
+    padding: 0.15rem 0;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+
+  .works-filter::before {
+    content: '';
+    position: absolute;
+    left: -0.75em;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--violet);
+    transform: translateY(-50%) scale(0);
+    transition: transform 0.25s ease;
+  }
+
+  .works-filter.is-active { color: #fff; }
+  .works-filter.is-active::before { transform: translateY(-50%) scale(1); }
+
+  .works-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--violet);
+    border: 1px solid rgba(123, 47, 255, 0.5);
+    border-radius: 999px;
+    padding: 0.25rem 0.5rem 0.25rem 0.7rem;
+  }
+
+  .works-chip[hidden] { display: none; }
+
+  .works-chip button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.7rem;
+    line-height: 1;
+    opacity: 0.7;
+    padding: 0.15rem 0.25rem;
+  }
+
+  /* ─── Escenario ──────────────────────────────────────────────────── */
+  .works-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 21vw);
+    gap: clamp(1.5rem, 3.5vw, 4rem);
+    align-items: end;
+  }
+
+  /* Número gigante recortado por el marco: marca de agua de la pieza activa */
+  .works-ghost {
+    position: absolute;
+    left: 0.55rem;
+    bottom: -0.2em;
+    z-index: 4;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    font-size: clamp(5rem, 11vw, 11rem);
+    line-height: 0.72;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 0.11);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .works-frame {
+    position: relative;
+    grid-column: 1;
+    width: 100%;
+    height: clamp(260px, 56svh, 640px);
+    background: #050507;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: pan-y;
+  }
+
+  .works-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(120% 120% at 50% 0%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  }
+
+  .works-panels { position: absolute; inset: 0; }
+
+  .work-panel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+
+  .work-panel[data-hidden='true'] { display: none; }
+
+  .work-panel[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  .work-thumb {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
-  .yt-facade .yt-play-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+
+  .work-panel[data-active='true'] .work-thumb {
+    animation: panelIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  .yt-facade:hover .yt-play-btn {
-    background: rgba(255, 0, 0, 0.8);
-    transform: translate(-50%, -50%) scale(1.08);
+
+  @keyframes panelIn {
+    from { transform: scale(1.045); }
+    to   { transform: scale(1); }
   }
-  .yt-facade .yt-frame {
+
+  .work-facade {
+    position: relative;
     width: 100%;
     height: 100%;
-    border: none;
+    cursor: pointer;
+  }
+
+  .work-facade iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
     display: block;
   }
 
-/* --- 5. EL VIDEO --- */
-.slide-video {
-  position: relative;
-  width: 100% !important;
-  
-  aspect-ratio: auto !important;      
-  
-  height: 68svh !important;    
-  max-height: 68svh !important;
-  
-  border-radius: 1rem;        
-  overflow: hidden;
-  background: #000;
-  z-index: 2;
-  flex-shrink: 1 !important;
-  min-height: 0 !important;
-}
-
-.slide-video iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  pointer-events: auto;       
-}
-
-/* --- 6. TEXTOS (Alineados milimétricamente con el video) --- */
-.slide-info {
-  position: relative;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  padding: 1.5rem 0.25rem 2.5rem !important;
-  text-align: left !important;
-  z-index: 3;
-  flex-shrink: 0 !important;
-}
-
-/* =========================================================
-   MOBILE (Menos de 768px)
-   ========================================================= */
-
-@media (max-width: 767px) {
-  #works-section {
-    padding: 0 !important;
+  .work-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(0, 0, 0, 0.52);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background 0.35s ease;
   }
 
-  #works-track-wrapper {
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 1.5rem;
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
-  scroll-snap-type: x mandatory !important;
-  -webkit-overflow-scrolling: touch;
-  position: relative;
-}
-#works-track {
-  display: flex !important;
-  width: max-content !important;
-}
-
-#works-track-wrapper::-webkit-scrollbar {
-  display: none !important;
-}
-
-  #works-track-wrapper::-webkit-scrollbar {
-    display: none !important;
+  .work-play::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1px solid rgba(123, 47, 255, 0.35);
+    opacity: 0;
+    transition: opacity 0.35s ease;
   }
 
-  .work-slide {
-  scroll-snap-align: start !important;
-  scroll-snap-stop: always !important;
-  width: 100vw !important;
-  flex: 0 0 100vw !important;
-  height: 100% !important;
-  padding: 0rem !important; 
-  display: flex !important;
-  flex-direction: column !important;
-}
+  .work-panel[data-active='true'] .work-play::before {
+    opacity: 0.6;
+    animation: playPulse 2.6s ease-in-out infinite;
+  }
 
-  .slide-video {
-    width: 100vw !important;
-    flex: 0 1 65%;
-    height: auto !important;
-    max-height: 65%;
+  @keyframes playPulse {
+    0%, 100% { transform: scale(0.92); opacity: 0.25; }
+    50%      { transform: scale(1.12); opacity: 0.65; }
+  }
+
+  .works-cats {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.85rem;
+    z-index: 4;
+    margin: 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+  }
+
+  .works-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  }
+
+  .works-arrow svg { width: 26px; height: 26px; }
+  .works-arrow.is-prev { left: 0.9rem; }
+  .works-arrow.is-next { right: 0.9rem; }
+  .works-arrow[disabled] { opacity: 0.18; cursor: default; }
+
+  .works-empty {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    background: #050507;
+  }
+
+  .works-empty[hidden] { display: none; }
+
+  .works-empty button {
+    font-family: inherit;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--violet);
+    background: none;
+    border: 1px solid rgba(123, 47, 255, 0.45);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+  }
+
+  /* ─── Índice / info ──────────────────────────────────────────────── */
+  .works-info {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
     min-height: 0;
-    border-radius: 0rem !important; 
   }
 
-  .slide-info {
-    padding: 1.2rem 1.2rem 2rem 1.2rem !important; 
-    flex: 1 1 auto;
-    max-height: none !important;
-    overflow-y: auto !important; 
-    width: 100% !important;
+  .works-texts { display: grid; }
+
+  .info-item {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+  .info-item[data-hidden='true'] { display: none; }
+
+  .info-item[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .info-item[data-active='true'] > * {
+    animation: infoIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .info-item[data-active='true'] > *:nth-child(2) { animation-delay: 0.05s; }
+  .info-item[data-active='true'] > *:nth-child(3) { animation-delay: 0.1s; }
+
+  @keyframes infoIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .info-tool {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin: 0 0 0.7rem;
+  }
+
+  .info-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    font-size: clamp(1.5rem, 2.1vw, 2.35rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: #fff;
+    margin: 0 0 0.9rem;
+  }
+
+  .info-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+    max-width: 42ch;
+  }
+
+  .works-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .works-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.35);
+    margin: 0;
+  }
+
+  .works-count b { font-weight: 400; color: #fff; }
+  .works-count i { font-style: normal; color: var(--violet); margin: 0 0.4em; }
+
+  .works-progress {
+    position: relative;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+
+  .works-progress span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4%;
+    background: linear-gradient(90deg, var(--violet), #a855f7);
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ─── Riel ───────────────────────────────────────────────────────── */
+  .works-rail {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    padding: 0.35rem 0 0.5rem;
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent 100%);
   }
 
-  .works-nav-btn {
-    display: none !important;
-  }
-}
+  .works-rail::-webkit-scrollbar { display: none; }
 
-#works-swipe-hint {
-  color: var(--violet, #7b2fff);
-}
-
-.swipe-hint-icon {
-  animation: swipeHintSlide 1.6s ease-in-out infinite;
-}
-
-@keyframes swipeHintSlide {
-  0%   { transform: translateX(0);   opacity: 0.3; }
-  50%  { transform: translateX(-10px); opacity: 1; }
-  100% { transform: translateX(0);   opacity: 0.3; }
-}
-
-#works-swipe-hint p {
-  animation: swipeHintFade 1.6s ease-in-out infinite;
-}
-
-@keyframes swipeHintFade {
-  0%, 100% { opacity: 0.4; }
-  50%      { opacity: 0.9; }
-}
-
-
-/* --- COMPUTADORAS (Desktop) --- */
-@media (min-width: 768px) {
-  #works-track-wrapper {
-    max-width: 1600px;
+  .works-rail-list {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: max-content;
   }
 
-  .work-slide {
-    padding-left: 2rem !important;
-    padding-right: 2rem !important;
-    padding-top: 1rem !important;
+  .rail-item[data-hidden='true'] { display: none; }
+
+  .rail-btn {
+    position: relative;
+    display: block;
+    width: clamp(72px, 6.4vw, 104px);
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    background: #07070a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .slide-video {
-    height: 75svh !important;    
-    max-height: 75svh !important;
-    flex-shrink: 1 !important;
-    min-height: 0 !important;
+  .rail-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
-  .slide-info {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+  .rail-num {
+    position: absolute;
+    left: 4px;
+    bottom: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
   }
 
-  #works-prev {
-    left: 0.5rem !important;        
-  }
-  #works-next {
-    right: 0.5rem !important;       
-  }
-  .works-nav-btn {
-    padding: 0.75rem !important;
+  .rail-item[data-active='true'] .rail-btn {
+    opacity: 1;
+    border-color: rgba(123, 47, 255, 0.9);
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1px rgba(123, 47, 255, 0.3), 0 10px 24px rgba(0, 0, 0, 0.55);
   }
 
-  .works-nav-btn svg {
-    width: 48px !important;
-    height: 48px !important;
+  @media (hover: hover) and (pointer: fine) {
+    .works-filter:hover { color: rgba(255, 255, 255, 0.72); }
+    .works-arrow:hover {
+      color: #fff;
+      border-color: rgba(123, 47, 255, 0.8);
+      background: rgba(123, 47, 255, 0.14);
+      transform: scale(1.05);
+    }
+    .work-facade:hover .work-play {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: rgba(168, 85, 247, 0.9);
+      background: rgba(123, 47, 255, 0.22);
+    }
+    .rail-btn:hover { opacity: 0.85; }
   }
-}
 
-/* --- CELULARES (Mobile) --- */
-@media (max-width: 767px) {
-  .works-nav-btn {
-    top: 32% !important;
-    width: 20px !important;         
-    height: 20px !important;
-    background: transparent !important; 
-    border: none !important;        
-    padding: 0 !important;
+  .works-section :focus-visible {
+    outline: 1px solid rgba(168, 85, 247, 0.9);
+    outline-offset: 3px;
   }
-  
-  .works-nav-btn svg {
-    width: 14px !important;
-    height: 14px !important;
-    opacity: 0.7;
-    filter: drop-shadow(0px 1px 3px rgba(0,0,0,0.9));
+
+  @media (max-width: 1023px) {
+    .works-stage {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+    .works-info {
+      grid-column: 1;
+      gap: 1rem;
+    }
+    .works-frame { height: clamp(240px, 48svh, 520px); }
+    .works-ghost { font-size: clamp(4.5rem, 14vw, 8rem); }
+    .info-desc { max-width: none; }
   }
-  
+
   @media (max-width: 767px) {
-  #works-track-wrapper {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background: rgba(0, 0, 0, 0.85) !important;
+    .works-section { padding-top: 3.2rem; }
+
+    .works-shell {
+      padding: 0 1.1rem;
+      gap: 0.9rem;
+    }
+
+    .works-head {
+      gap: 0.7rem;
+      padding-bottom: 0.7rem;
+    }
+
+    .works-filters {
+      gap: 0.85rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      width: 100%;
+      padding-bottom: 0.1rem;
+    }
+    .works-filters::-webkit-scrollbar { display: none; }
+
+    .works-frame {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .works-arrow { display: none; }
+
+    .works-play { width: 52px; height: 52px; }
+
+    .works-ghost {
+      font-size: 4.2rem;
+      left: 0.4rem;
+      bottom: -0.16em;
+    }
+
+    .info-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-desc {
+      font-size: 0.76rem;
+      line-height: 1.6;
+    }
+
+    .works-meta {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .works-meta .works-progress { flex: 1; }
   }
-}
 
-  #works-prev {
-    left: 0.4rem !important;       
+  @media (prefers-reduced-motion: reduce) {
+    .work-panel,
+    .info-item,
+    .work-thumb,
+    .rail-btn,
+    .works-progress span {
+      transition: none;
+      animation: none !important;
+    }
   }
-  #works-next {
-    right: 0.4rem !important;      
-  }
-
-  .work-slide {
-    padding-left: 0rem !important;
-    padding-right: 0rem !important;
-    padding-top: 0.5rem !important;
-  }
-
-  .slide-info {
-    padding: 0.8rem 1rem 1.5rem 1rem !important;
-  }
-}
-
-.slide-tool {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.8em;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--violet, #7b2fff);
-  margin-bottom: 0.5rem;
-}
-
-.slide-title {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 200;
-  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-  line-height: 1.2;
-  color: #fff;
-  margin-bottom: 0.5rem;
-}
-
-.slide-desc {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.6);
-  max-width: 650px;
-}
-
-/* --- 7. BOTONES Y FILTROS --- */
-.works-filter {
-  color: rgba(255,255,255,0.25);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-}
-.works-filter:hover { color: rgba(255,255,255,0.6); }
-.works-filter.active { color: var(--violet, #7b2fff); }
-
-.works-nav-btn {
-  color: rgba(255,255,255,0.25);
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: color 0.2s;
-  padding: 0.5rem;
-}
-.works-nav-btn:hover { color: rgba(255,255,255,0.8); }
-.works-nav-btn:disabled { opacity: 0.1; cursor: default; }
-
-.works-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.2);
-  transition: background 0.3s, transform 0.3s;
-  cursor: pointer;
-  border: none;
-  padding: 0;
-}
-.works-dot.active {
-  background: var(--violet, #7b2fff);
-  transform: scale(1.5);
-}
 </style>
 
 <script>
-  import { gsap } from 'gsap';
- 
-  // ── 1. VARIABLES Y SELECTORES ──────────────────────────────────────
-  let currentFilter = 'all';
-  let currentIndex  = 0;
-  let touchStartX   = 0;
-  let scrollPauseTimeout: ReturnType<typeof setTimeout> | null = null;
- 
-  const track       = document.getElementById('works-track')!;
-  const dotsEl      = document.getElementById('works-dots')!;
-  const prevBtn     = document.getElementById('works-prev') as HTMLButtonElement;
-  const nextBtn     = document.getElementById('works-next') as HTMLButtonElement;
-  const filterBtns  = document.querySelectorAll<HTMLButtonElement>('.works-filter');
-  const allSlides   = Array.from(document.querySelectorAll<HTMLElement>('.work-slide'));
-  const wrapper     = document.getElementById('works-track-wrapper')!;
-  const swipeHint   = document.getElementById('works-swipe-hint');
-  const worksSection = document.getElementById('works-section');
- 
-  // ── 2. FUNCIONES DE CONTROL DE VIDEOS ──────────────────────────────
-  function initYtFacades() {
-    document.querySelectorAll<HTMLElement>('.yt-facade').forEach((el) => {
-      el.addEventListener('click', () => {
-        // Forzamos la desaparición del cartel inmediatamente al interactuar con la miniatura
-        dismissSwipeHint();
+  import { works } from '@/data/works';
 
-        const id = el.getAttribute('data-video-id');
-        if (!id) return;
-        el.innerHTML = `<iframe class="yt-frame" style="width:100%;height:100%;border:none;display:block;" src="https://www.youtube.com/embed/${id}?autoplay=1&mute=0&loop=1&playlist=${id}&controls=1&enablejsapi=1&rel=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-        const slide = el.closest<HTMLElement>('.work-slide');
-        if (slide) requestAnimationFrame(() => playVideoIn(slide));
-      }, { once: true });
-    });
+  // ── Referencias ────────────────────────────────────────────────────
+  const section = document.getElementById('works-section') as HTMLElement;
+  const frame = document.getElementById('works-frame') as HTMLElement;
+  const panels = [...document.querySelectorAll<HTMLElement>('.work-panel')];
+  const infos = [...document.querySelectorAll<HTMLElement>('.info-item')];
+  const railItems = [...document.querySelectorAll<HTMLElement>('.rail-item')];
+  const rail = document.getElementById('works-rail') as HTMLElement;
+  const filterBtns = [...document.querySelectorAll<HTMLButtonElement>('.works-filter')];
+  const ghost = document.getElementById('works-ghost') as HTMLElement;
+  const catsEl = document.getElementById('works-cats') as HTMLElement;
+  const curEl = document.getElementById('works-cur') as HTMLElement;
+  const totalEl = document.getElementById('works-total') as HTMLElement;
+  const progressFill = document.getElementById('works-progress-fill') as HTMLElement;
+  const emptyBox = document.getElementById('works-empty') as HTMLElement;
+  const chip = document.getElementById('works-chip') as HTMLElement;
+  const chipLabel = document.getElementById('works-chip-label') as HTMLElement;
+  const chipClear = document.getElementById('works-chip-clear') as HTMLButtonElement;
+  const emptyClear = document.getElementById('works-empty-clear') as HTMLButtonElement;
+  const prevBtn = document.getElementById('works-prev') as HTMLButtonElement;
+  const nextBtn = document.getElementById('works-next') as HTMLButtonElement;
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  const CAT_LABEL: Record<string, string> = { motion: 'Motion', live: 'Live', sound: 'Sonido' };
+  const TOOL_LABEL: Record<string, string> = {
+    'after-effects': 'After Effects',
+    touchdesigner: 'TouchDesigner',
+    resolume: 'Resolume Arena',
+    ableton: 'Ableton Live',
+  };
+
+  let index = 0;                       // posición dentro de `visible`
+  let visible: number[] = works.map((_, i) => i);
+  let lastPointer: { x: number; y: number } | null = null;
+  let blockClick = false;              // evita que un swipe dispare el play
+  let inView = false;
+
+  // ── Filtros ────────────────────────────────────────────────────────
+  function matches(i: number, f: string): boolean {
+    if (f === 'all') return true;
+    const w = works[i];
+    return w.tags.includes(f) || w.cats.includes(f);
   }
- 
-  function pauseAllVideos(exceptIframe?: HTMLIFrameElement) {
-    document.querySelectorAll<HTMLIFrameElement>('.slide-video iframe').forEach(iframe => {
-      if (exceptIframe && iframe === exceptIframe) return;
-      const src = iframe.src || '';
-      if (!iframe.contentWindow) return;
- 
-      if (src.includes('youtube.com')) {
-        iframe.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
-          '*'
-        );
-      } else if (src.includes('vimeo.com')) {
-        iframe.contentWindow.postMessage(
-          JSON.stringify({ method: 'pause' }),
-          '*'
-        );
+
+  function setFilter(f: string) {
+    visible = works.map((_, i) => i).filter((i) => matches(i, f));
+
+    // los 4 botones del encabezado solo se marcan con filtros de categoría
+    const isCategory = f === 'all' || Object.prototype.hasOwnProperty.call(CAT_LABEL, f);
+    filterBtns.forEach((b) => {
+      const on = isCategory && b.dataset.filter === f;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+    // chip cuando el filtro llegó desde una herramienta (hero)
+    if (!isCategory) {
+      chipLabel.textContent = `${TOOL_LABEL[f] ?? f} · ${visible.length}`;
+      chip.hidden = false;
+    } else {
+      chip.hidden = true;
+    }
+
+    const set = new Set(visible);
+    works.forEach((_, i) => {
+      const hidden = String(!set.has(i));
+      if (panels[i]) panels[i].dataset.hidden = hidden;
+      if (infos[i]) infos[i].dataset.hidden = hidden;
+      if (railItems[i]) railItems[i].dataset.hidden = hidden;
+    });
+
+    totalEl.textContent = pad(visible.length);
+    emptyBox.hidden = visible.length > 0;
+
+    index = 0;
+    paint(true);
+  }
+
+  // ── Pintado del estado ─────────────────────────────────────────────
+  function paint(resetRail = false) {
+    const i = visible[index];
+    if (i === undefined) {
+      curEl.textContent = '--';
+      ghost.textContent = '--';
+      catsEl.textContent = '';
+      progressFill.style.width = '0%';
+      return;
+    }
+
+    const w = works[i];
+
+    panels.forEach((p, n) => { p.dataset.active = String(n === i); });
+    infos.forEach((p, n) => { p.dataset.active = String(n === i); });
+    railItems.forEach((p, n) => { p.dataset.active = String(n === i); });
+
+    ghost.textContent = pad(i + 1);
+    curEl.textContent = pad(index + 1);
+    catsEl.textContent = w.cats.map((c) => CAT_LABEL[c] ?? c).join(' · ');
+
+    progressFill.style.width = `${visible.length > 1 ? ((index + 1) / visible.length) * 100 : 100}%`;
+
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === visible.length - 1;
+
+    // el riel acompaña la pieza activa sin mover la página
+    const item = railItems[i];
+    if (item) {
+      const r = rail.getBoundingClientRect();
+      const e = item.getBoundingClientRect();
+      if (resetRail || e.left < r.left || e.right > r.right) {
+        const target = rail.scrollLeft + (e.left - r.left) - 16;
+        rail.scrollTo({ left: Math.max(0, target), behavior: resetRail ? 'auto' : 'smooth' });
       }
+    }
+  }
+
+  function goTo(n: number, animate = true) {
+    if (!visible.length) return;
+    const target = Math.max(0, Math.min(n, visible.length - 1));
+    if (target === index && animate) return;
+    // al cambiar de pieza se libera el player de la anterior (menos memoria y datos)
+    resetPlayedFacades();
+    index = target;
+    paint(!animate);
+  }
+
+  // ── Video (facade → iframe) ────────────────────────────────────────
+  const facades = new Map<HTMLElement, string>();
+
+  function videoUrl(id: string) {
+    return `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&loop=1&playlist=${id}&controls=1&enablejsapi=1&rel=0&playsinline=1&modestbranding=1`;
+  }
+
+  function initFacades() {
+    document.querySelectorAll<HTMLElement>('.work-facade').forEach((el) => {
+      if (facades.has(el)) return;
+      facades.set(el, el.innerHTML);
+      el.addEventListener('click', () => {
+        if (blockClick) return;
+        const id = el.dataset.video;
+        if (!id || el.dataset.playing === 'true') return;
+        el.dataset.playing = 'true';
+        el.innerHTML = `<iframe class="yt-frame" src="${videoUrl(id)}" title="Video" frameborder="0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.click();
+        }
+      });
     });
   }
- 
-  function pauseSingle(iframe: HTMLIFrameElement) {
-    const src = iframe.src || '';
+
+  function pauseIframe(iframe: HTMLIFrameElement) {
     if (!iframe.contentWindow) return;
+    const src = iframe.src || '';
     if (src.includes('youtube.com')) {
-      iframe.contentWindow.postMessage(
-        JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
-        '*'
-      );
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
     } else if (src.includes('vimeo.com')) {
       iframe.contentWindow.postMessage(JSON.stringify({ method: 'pause' }), '*');
     }
   }
- 
-  function playVideoIn(slide: HTMLElement) {
-    const iframe = slide.querySelector<HTMLIFrameElement>('.slide-video iframe');
-    pauseAllVideos(iframe ?? undefined);
-    if (!iframe || !iframe.contentWindow) return;
-    const src = iframe.src || '';
- 
-    if (src.includes('youtube.com')) {
-      iframe.contentWindow.postMessage(
-        JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
-        '*'
-      );
-    } else if (src.includes('vimeo.com')) {
-      iframe.contentWindow.postMessage(
-        JSON.stringify({ method: 'play' }),
-        '*'
-      );
-    }
-  }
- 
-  // ── 3. FUNCIONES DE FILTROS Y SLIDER ───────────────────────────────
-  function visibleSlides(): HTMLElement[] {
-    return allSlides.filter(s => {
-      if (currentFilter === 'all') return true;
-      const tools = s.dataset.tool?.split(',') ?? [];
-      const cats  = s.dataset.category?.split(',') ?? [];
-      return tools.includes(currentFilter) || cats.includes(currentFilter);
-    });
-  }
- 
-  function applyFilter(filter: string) {
-    pauseAllVideos();
- 
-    currentFilter = filter;
-    currentIndex  = 0;
-    allSlides.forEach(s => {
-      const tools = s.dataset.tool?.split(',') ?? [];
-      const cats  = s.dataset.category?.split(',') ?? [];
-      const match = filter === 'all' || tools.includes(filter) || cats.includes(filter);
-      s.dataset.hidden = match ? 'false' : 'true';
-    });
- 
-    goTo(0, false);
-    filterBtns.forEach(btn =>
-      btn.classList.toggle('active', btn.dataset.filter === currentFilter)
-    );
-  }
- 
-  function updateDots() {
-    dotsEl.querySelectorAll('.works-dot').forEach((d, i) =>
-      d.classList.toggle('active', i === currentIndex)
-    );
-  }
- 
-  function goTo(index: number, animate = true) {
-    pauseAllVideos();
-    const slides = visibleSlides();
-    if (!slides.length) return;
-    
-    // Validamos el índice antes de hacer nada
-    const targetIndex = Math.max(0, Math.min(index, slides.length - 1));
-    currentIndex = targetIndex;
- 
-    // ── MODO MOBILE ──
-    if (window.innerWidth < 768) {
-      const targetSlide = slides[currentIndex];
-      if (targetSlide) {
-        wrapper.scrollTo({
-          left: targetSlide.offsetLeft,
-          behavior: animate ? 'smooth' : 'auto'
-        });
-      }
-      updateDots();
-      return; // <--- ESTE RETURN ES VITAL PARA QUE NO SIGA LEYENDO ABAJO
-    }
- 
-    // ── MODO DESKTOP (Solo llega acá si width >= 768) ──
-    const offset = currentIndex * wrapper.offsetWidth;
-    
-    if (animate) {
-      gsap.to(track, { x: -offset, duration: 0.7, ease: 'power3.inOut' });
-    } else {
-      gsap.set(track, { x: -offset });
-    }
- 
-    updateDots();
-    
-    // En vez de desaparecer, solo se deshabilitan visualmente (opacidad)
-    prevBtn.disabled = currentIndex === 0;
-    nextBtn.disabled = currentIndex === slides.length - 1;
-  }
- 
-  // ── 4. MANEJO DEL CARTEL "DESLIZÁ" (MOBILE HINT) ───────────────────
-  let swipeHintDismissed = false;
-  function dismissSwipeHint() {
-    if (swipeHintDismissed || !swipeHint) return;
-    swipeHintDismissed = true;
-    gsap.to(swipeHint, {
-      opacity: 0,
-      duration: 0.4,
-      ease: 'power2.out',
-      onComplete: () => swipeHint.remove()
-    });
-  }
- 
-  // ── 5. LISTENERS DE EVENTOS ────────────────────────────────────────
-  
-  // Click Flechas
-  prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
-  nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
- 
-  // Swipe Touch (Solo Desktop maneja el track manualmente)
-  if (window.innerWidth >= 768) {
-    wrapper.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    wrapper.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) diff > 0 ? goTo(currentIndex + 1) : goTo(currentIndex - 1);
-    }, { passive: true });
-  }
- 
-  // Listener de Scroll UNIFICADO para el Wrapper
-  wrapper.addEventListener('scroll', () => {
-    // Ocultar hint de mobile en el primer movimiento
-    dismissSwipeHint();
- 
-    // Control de pausa anti-bombardeo de postMessage
-    if (scrollPauseTimeout) return;
-    pauseAllVideos();
-    scrollPauseTimeout = setTimeout(() => { scrollPauseTimeout = null; }, 400);
-  }, { passive: true });
 
-  wrapper.addEventListener('click', dismissSwipeHint, { passive: true, once: true });
- 
-  // Clics en botones de filtro de la página
-  filterBtns.forEach(btn =>
-    btn.addEventListener('click', () => applyFilter(btn.dataset.filter ?? 'all'))
-  );
- 
-  // Custom Events externos para filtrar o redirigir
+  function pauseAllVideos() {
+    document.querySelectorAll<HTMLIFrameElement>('.work-facade iframe').forEach(pauseIframe);
+  }
+
+  function resetPlayedFacades() {
+    document.querySelectorAll<HTMLElement>('.work-facade[data-playing="true"]').forEach((el) => {
+      const original = facades.get(el);
+      if (!original) return;
+      el.innerHTML = original;
+      delete el.dataset.playing;
+    });
+  }
+
+  // ── Flechas / teclado / swipe ──────────────────────────────────────
+  prevBtn.addEventListener('click', () => goTo(index - 1));
+  nextBtn.addEventListener('click', () => goTo(index + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (!inView) return;
+    const tag = (document.activeElement?.tagName ?? '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+  });
+
+  frame.addEventListener('pointerdown', (e) => {
+    lastPointer = { x: e.clientX, y: e.clientY };
+    blockClick = false;
+  });
+
+  frame.addEventListener('pointerup', (e) => {
+    if (!lastPointer) return;
+    const dx = e.clientX - lastPointer.x;
+    const dy = e.clientY - lastPointer.y;
+    lastPointer = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+      blockClick = true;
+      setTimeout(() => { blockClick = false; }, 350);
+      goTo(dx < 0 ? index + 1 : index - 1);
+    }
+  });
+
+  frame.addEventListener('pointercancel', () => { lastPointer = null; });
+
+  // ── Filtros UI ─────────────────────────────────────────────────────
+  filterBtns.forEach((b) => {
+    b.addEventListener('click', () => setFilter(b.dataset.filter ?? 'all'));
+  });
+
+  chipClear.addEventListener('click', () => setFilter('all'));
+  emptyClear.addEventListener('click', () => setFilter('all'));
+
+  railItems.forEach((li, i) => {
+    li.querySelector('button')?.addEventListener('click', () => {
+      const pos = visible.indexOf(i);
+      if (pos !== -1) goTo(pos);
+    });
+  });
+
+  // ── Eventos que llegan desde el hero ───────────────────────────────
   window.addEventListener('worksFilter', (e: Event) => {
-    const { tool } = (e as CustomEvent<{ tool: string }>).detail;
-    if (worksSection) worksSection.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => applyFilter(tool), 400);
+    const tool = (e as CustomEvent<{ tool: string }>).detail?.tool ?? 'all';
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setFilter(tool);
   });
- 
+
   window.addEventListener('worksGoToAll', () => {
-    if (worksSection) worksSection.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => applyFilter('all'), 400);
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setFilter('all');
   });
- 
-  // Detener todo si se cambia de pestaña en el navegador
+
+  // ── Pausa fuera de pantalla / pestaña oculta ───────────────────────
+  new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        inView = en.isIntersecting;
+        if (!en.isIntersecting) pauseAllVideos();
+      });
+    },
+    { threshold: 0.35 }
+  ).observe(section);
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pauseAllVideos();
   });
- 
-  // ── 6. INTERSECTION OBSERVERS ──────────────────────────────────────
-  
-  // Mobile Observer (Detecta qué slide está activo según scroll nativo)
-  if (window.innerWidth < 768) {
-    const mobileObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          const slide = entry.target as HTMLElement;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-            const idx = visibleSlides().indexOf(slide);
-            if (idx !== -1) {
-              currentIndex = idx;
-              updateDots();
-            }
-          } else {
-            const iframe = slide.querySelector<HTMLIFrameElement>('.slide-video iframe');
-            if (iframe) pauseSingle(iframe);
-          }
-        });
-      },
-      { root: wrapper, threshold: [0, 0.6] }
-    );
- 
-    allSlides.forEach(s => mobileObserver.observe(s));
-  }
- 
-  // Global Section Observer (Pausa videos si el usuario se va de la sección Works)
-  if (worksSection) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) {
-            pauseAllVideos();
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-    sectionObserver.observe(worksSection);
-  }
- 
-  // ── 7. EJECUCIÓN INICIAL ───────────────────────────────────────────
-  initYtFacades();
-  applyFilter('all');
- 
-  // Animación del cartel "Deslizá" en mobile
-  if (window.innerWidth < 768 && swipeHint) {
-    gsap.to(swipeHint, { opacity: 1, duration: 0.6, delay: 1, ease: 'power2.out' });
-  }
+
+  // ── Arranque ───────────────────────────────────────────────────────
+  initFacades();
+  setFilter('all');
 </script>
