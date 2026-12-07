@@ -286,10 +286,14 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   }
 
   .works-frame {
+    /* 16:9 exacto: el player de YouTube entra sin barras. La altura se acota
+       con --frame-h y el ancho se deriva del ratio (no al revés). */
+    --frame-h: min(56svh, 620px);
     position: relative;
     grid-column: 1;
-    width: 100%;
-    height: clamp(260px, 56svh, 640px);
+    width: min(100%, calc(var(--frame-h) * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
     background: #050507;
     border: 1px solid rgba(255, 255, 255, 0.09);
     overflow: hidden;
@@ -347,7 +351,9 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     cursor: pointer;
   }
 
-  .work-facade iframe {
+  /* El iframe lo crea JS, así que los estilos con scope de Astro no lo
+     alcanzan: se le aplican inline además de acá (con :global). */
+  .work-facade :global(iframe) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -653,7 +659,7 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       grid-column: 1;
       gap: 1rem;
     }
-    .works-frame { height: clamp(240px, 48svh, 520px); }
+    .works-frame { width: 100%; }
     .works-ghost { font-size: clamp(4.5rem, 14vw, 8rem); }
     .info-desc { max-width: none; }
   }
@@ -681,8 +687,8 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     .works-filters::-webkit-scrollbar { display: none; }
 
     .works-frame {
+      width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9;
     }
 
     .works-arrow { display: none; }
@@ -774,6 +780,8 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   }
 
   function setFilter(f: string) {
+    // filtrar puede ocultar la pieza que está sonando: se desmonta el player
+    stopAllPlayers();
     visible = works.map((_, i) => i).filter((i) => matches(i, f));
 
     // los 4 botones del encabezado solo se marcan con filtros de categoría
@@ -850,7 +858,7 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     const target = Math.max(0, Math.min(n, visible.length - 1));
     if (target === index && animate) return;
     // al cambiar de pieza se libera el player de la anterior (menos memoria y datos)
-    resetPlayedFacades();
+    stopAllPlayers();
     index = target;
     paint(!animate);
   }
@@ -870,8 +878,10 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
         if (blockClick) return;
         const id = el.dataset.video;
         if (!id || el.dataset.playing === 'true') return;
+        // nunca dos players a la vez
+        stopAllPlayers();
         el.dataset.playing = 'true';
-        el.innerHTML = `<iframe class="yt-frame" src="${videoUrl(id)}" title="Video" frameborder="0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+        el.innerHTML = `<iframe class="yt-frame" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block" src="${videoUrl(id)}" title="Video" frameborder="0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
       });
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -894,6 +904,17 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
   function pauseAllVideos() {
     document.querySelectorAll<HTMLIFrameElement>('.work-facade iframe').forEach(pauseIframe);
+  }
+
+  /**
+   * Silencio garantizado: el postMessage de "pause" depende del handshake del
+   * iframe API y YouTube lo ignora si no está listo, así que además de pedir
+   * pausa se DESMONTA el player. Un iframe fuera del DOM no puede seguir
+   * sonando (ese era el doble audio en mobile).
+   */
+  function stopAllPlayers() {
+    pauseAllVideos();
+    resetPlayedFacades();
   }
 
   function resetPlayedFacades() {
@@ -968,15 +989,18 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     (entries) => {
       entries.forEach((en) => {
         inView = en.isIntersecting;
-        if (!en.isIntersecting) pauseAllVideos();
+        if (!en.isIntersecting) stopAllPlayers();
       });
     },
     { threshold: 0.35 }
   ).observe(section);
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pauseAllVideos();
+    if (document.hidden) stopAllPlayers();
   });
+
+  // al salir de la página tampoco tiene que quedar audio colgado
+  window.addEventListener('pagehide', stopAllPlayers);
 
   // ── Arranque ───────────────────────────────────────────────────────
   initFacades();
