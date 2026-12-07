@@ -96,6 +96,18 @@
   <p class="font-mono uppercase text-[0.7rem] tracking-[0.35em] text-white/70">Tocá la pantalla</p>
 </div>
 
+  <!-- Hint de desktop: aparece con el texto, dura 3s y se va -->
+  <div id="hero-hint-desktop" class="desk-hint" aria-hidden="true">
+    <div class="tap-hint-icon relative flex items-center justify-center">
+      <span class="tap-hint-ring"></span>
+      <svg class="desk-hint-mouse" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6.2" y="2.6" width="11.6" height="18.8" rx="5.8" stroke="currentColor" stroke-width="1.25" />
+        <path d="M12 6.2v3.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+      </svg>
+    </div>
+    <p class="font-mono uppercase text-[0.78rem] tracking-[0.26em] text-white/85">Clickeá y deslizá</p>
+  </div>
+
  <div 
   id="hero-scroll-zone" 
   class="absolute bottom-0 left-0 w-full h-24 z-50 pointer-events-auto cursor-pointer flex items-center select-none px-6 md:px-16 lg:px-24 pb-5 text-violet">
@@ -121,6 +133,60 @@
   .tap-hint-icon {
     width: 56px;
     height: 56px;
+  }
+
+  /* ─── Hint de desktop (mouse) ─────────────────────────────────────── */
+  .desk-hint {
+    position: absolute;
+    top: 50%;
+    right: clamp(2rem, 9vw, 13rem);
+    transform: translateY(-50%);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    text-align: center;
+    isolation: isolate;
+  }
+
+  /* halo oscuro: separa el hint de las partículas sin meter una caja */
+  .desk-hint::before {
+    content: '';
+    position: absolute;
+    inset: -34px -46px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.5) 62%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .desk-hint p {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+  }
+
+  @media (min-width: 768px) {
+    .desk-hint { display: flex; }
+  }
+
+  .desk-hint-mouse {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    color: rgba(255, 255, 255, 0.95);
+    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.9));
+    animation: deskHintScroll 2.2s ease-in-out infinite;
+  }
+
+  @keyframes deskHintScroll {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .desk-hint-mouse { animation: none; }
   }
 
   .tap-hint-ring {
@@ -245,13 +311,55 @@
   // ─── ANIMACIONES DE ENTRADA Y LÓGICA DE REVELADO ─────────────────────────
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isDesktop = window.innerWidth >= 768;
-  
+
+  // ─── HINT DE DESKTOP: mouse + "Clickeá y deslizá" ──────────────────────
+  // Aparece cuando termina la entrada del texto, se queda 3s y se va.
+  // Si el usuario interactúa antes, se va antes.
+  let desktopHintTl: gsap.core.Timeline | null = null;
+  let desktopHintGone = false;
+
+  function hideDesktopHint(instant = false) {
+    if (desktopHintGone) return;
+    desktopHintGone = true;
+    const hint = document.getElementById('hero-hint-desktop');
+    if (!hint) return;
+    if (desktopHintTl) desktopHintTl.kill();
+    if (instant) { hint.remove(); return; }
+    gsap.to(hint, { opacity: 0, duration: 0.7, ease: 'power2.inOut', onComplete: () => hint.remove() });
+  }
+
+  function showDesktopHint() {
+    if (!isDesktop) return;
+    const hint = document.getElementById('hero-hint-desktop');
+    if (!hint || desktopHintGone) return;
+
+    if (prefersReduced) {
+      gsap.set(hint, { opacity: 1 });
+      gsap.delayedCall(3, () => hideDesktopHint());
+    } else {
+      desktopHintTl = gsap.timeline()
+        .to(hint, { opacity: 1, duration: 0.6, ease: 'power2.out' })
+        .to(hint, { opacity: 0, duration: 0.7, ease: 'power2.inOut' }, '+=3')
+        .call(() => { desktopHintGone = true; hint.remove(); });
+    }
+
+    const dismiss = () => { hideDesktopHint(); cleanup(); };
+    const cleanup = () => {
+      window.removeEventListener('mousedown', dismiss);
+      window.removeEventListener('scroll', dismiss);
+      window.removeEventListener('wheel', dismiss);
+    };
+    window.addEventListener('mousedown', dismiss, { passive: true });
+    window.addEventListener('scroll', dismiss, { passive: true });
+    window.addEventListener('wheel', dismiss, { passive: true });
+  }
+
   if (prefersReduced) {
     gsap.set(['#hero-text-container', '#hero-eyebrow','#hero-name','#hero-alias','#hero-tagline','#hero-tools'], { opacity: 1 });
   } else if (isDesktop) {
     gsap.set('#hero-text-container', { opacity: 1 });
 
-    const tl = gsap.timeline({ delay: 0.2 });
+    const tl = gsap.timeline({ delay: 0.2, onComplete: showDesktopHint });
     tl.fromTo('#hero-eyebrow',  { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' })
       .fromTo('#hero-name',     { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' }, '-=0.1')
       .fromTo('#hero-alias',    { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' }, '-=0.4')
