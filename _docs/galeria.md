@@ -47,8 +47,13 @@ componente. Las miniaturas se calculan probando `maxresdefault` → `hq720` →
 - Swipe horizontal sobre el marco (mobile y desktop táctil), umbral 42px; un
   swipe no dispara el play.
 - Click en el marco (facade) → inyecta el iframe de YouTube con autoplay.
-  Al cambiar de pieza **se destruye el player** y vuelve la miniatura: menos
-  memoria y datos que dejar 26 iframes vivos.
+  El iframe se crea con **estilos inline** (los estilos con scope de Astro no
+  alcanzan a los nodos creados por JS y quedaba en el tamaño por defecto
+  300×150) y el marco es **16:9 exacto**, así el video llena todo el contenedor.
+- `stopAllPlayers()` corre al cambiar de pieza, filtrar, salir de la sección,
+  ocultar la pestaña o cerrar la página: pide pausa por postMessage y **desmonta
+  el player**. Sin eso, YouTube ignoraba la pausa (necesita el handshake del
+  iframe API) y dos videos podían sonar a la vez en mobile.
 - Filtros del encabezado: Todo / Motion / Live / Sonido.
 - Los links del hero (`Motion Graphics`, `Live Performances`, `Sound Design`,
   `[ TouchDesigner ]`, etc.) siguen funcionando por los eventos
@@ -91,6 +96,8 @@ Chrome con emulación 1440×900, 900×1000 y 390×844, sobre `npm run dev`:
 - Flechas, teclado, riel, swipe y filtros cambian título/contador/número.
 - Filtro por categoría: Live → 16 piezas. Filtro por herramienta desde el
   hero: Resolume → 16 + chip; TouchDesigner → 5 + chip.
-- Play: inyecta el iframe correcto y al avanzar quedan 0 iframes.
+- Play: inyecta el iframe correcto, **ocupa todo el marco** (353×198 en un
+  marco de 355×200 en mobile; 894×502 en 896×504 en desktop) y al avanzar,
+  filtrar o salir de la sección quedan **0 iframes** (nunca dos audios).
 - Sin desborde horizontal (`scrollWidth == innerWidth`) en 390, 900 y 1440.
 - `npm run build` OK.
