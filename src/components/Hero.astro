@@ -171,6 +171,15 @@
     .desk-hint { display: flex; }
   }
 
+  /* En desktop ancho se corre al medio (el texto ocupa la izquierda) */
+  @media (min-width: 1024px) {
+    .desk-hint {
+      left: 58%;
+      right: auto;
+      transform: translate(-50%, -50%);
+    }
+  }
+
   .desk-hint-mouse {
     position: relative;
     width: 46px;
@@ -356,16 +365,19 @@
 
   if (prefersReduced) {
     gsap.set(['#hero-text-container', '#hero-eyebrow','#hero-name','#hero-alias','#hero-tagline','#hero-tools'], { opacity: 1 });
+    gsap.delayedCall(0.8, showDesktopHint);
   } else if (isDesktop) {
     gsap.set('#hero-text-container', { opacity: 1 });
 
-    const tl = gsap.timeline({ delay: 0.2, onComplete: showDesktopHint });
+    const tl = gsap.timeline({ delay: 0.2 });
     tl.fromTo('#hero-eyebrow',  { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' })
       .fromTo('#hero-name',     { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' }, '-=0.1')
       .fromTo('#hero-alias',    { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' }, '-=0.4')
       .fromTo('#hero-tagline',  { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' }, '-=0.2')
       .fromTo('#hero-tools',    { opacity: 0 },          { opacity: 1, duration: 0.5, ease: 'power1.out' },       '-=0.1')
-      .fromTo('#hero-nav-links',{ opacity: 0 },          { opacity: 1, duration: 0.5, ease: 'power1.out' },       '-=0.2');
+      .fromTo('#hero-nav-links',{ opacity: 0 },          { opacity: 1, duration: 0.5, ease: 'power1.out' },       '-=0.2')
+      // el hint entra a 1s del timeline (con el nombre ya casi armado)
+      .call(showDesktopHint, [], 1);
  
   } else {
     // ─── MOBILE: ESTADO INICIAL ──────────────────────────────────────────
