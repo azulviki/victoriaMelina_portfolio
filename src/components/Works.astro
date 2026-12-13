@@ -788,6 +788,12 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     stopAllPlayers();
     visible = works.map((_, i) => i).filter((i) => matches(i, f));
 
+    // La pestaña Live arranca por la última pieza (la más nueva) y va hacia atrás.
+    if (f === 'live') visible = [...visible].reverse();
+
+    // el riel tiene que mostrar el mismo orden que navega el escenario
+    orderRail();
+
     // los 4 botones del encabezado solo se marcan con filtros de categoría
     const isCategory = f === 'all' || Object.prototype.hasOwnProperty.call(CAT_LABEL, f);
     filterBtns.forEach((b) => {
@@ -817,6 +823,16 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
     index = 0;
     paint(true);
+  }
+
+  /** Reordena el riel según `visible` (las filtradas quedan al final, ocultas). */
+  function orderRail() {
+    const list = rail.querySelector('.works-rail-list');
+    if (!list) return;
+    visible.forEach((i) => { if (railItems[i]) list.appendChild(railItems[i]); });
+    works.forEach((_, i) => {
+      if (!visible.includes(i) && railItems[i]) list.appendChild(railItems[i]);
+    });
   }
 
   // ── Pintado del estado ─────────────────────────────────────────────
