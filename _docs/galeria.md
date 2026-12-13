@@ -55,10 +55,10 @@ componente. Las miniaturas se calculan probando `maxresdefault` → `hq720` →
   el player**. Sin eso, YouTube ignoraba la pausa (necesita el handshake del
   iframe API) y dos videos podían sonar a la vez en mobile.
 - Filtros del encabezado: Todo / Motion / Live / Sonido.
-- **La pestaña Live va en orden inverso**: arranca por la última pieza del array
-  (Mermelada Indie, 26) y sigue hacia atrás hasta Triángulo (11). El riel se
-  reordena en el DOM para mostrar el mismo orden que navega el escenario; el
-  resto de los filtros y "Todo" conservan el orden original.
+- **Todos los filtros respetan el orden del array** de `works.ts` (incluido Live,
+  que antes se invertía). Para cambiar el orden de una pestaña se reordena ese
+  array y nada más. El riel se reordena en el DOM para mostrar el mismo orden que
+  navega el escenario.
 - Los links del hero (`Motion Graphics`, `Live Performances`, `Sound Design`,
   `[ TouchDesigner ]`, etc.) siguen funcionando por los eventos
   `worksFilter` / `worksGoToAll`: filtran y hacen scroll a la sección. Cuando

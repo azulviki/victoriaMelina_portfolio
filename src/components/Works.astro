@@ -788,10 +788,8 @@ const thumbSmall = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     stopAllPlayers();
     visible = works.map((_, i) => i).filter((i) => matches(i, f));
 
-    // La pestaña Live arranca por la última pieza (la más nueva) y va hacia atrás.
-    if (f === 'live') visible = [...visible].reverse();
-
-    // el riel tiene que mostrar el mismo orden que navega el escenario
+    // El orden visible es siempre el del array de works.ts (así se reordena
+    // ahí y listo). El riel se reordena para acompañar ese mismo orden.
     orderRail();
 
     // los 4 botones del encabezado solo se marcan con filtros de categoría

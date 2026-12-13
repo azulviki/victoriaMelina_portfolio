@@ -47,8 +47,8 @@ Son dos cosas distintas:
 Para cambiar el número de una pieza, **movés ese objeto de lugar** dentro del array
 (no hay que tocar ningún otro archivo). Todo lo que está debajo se renumera solo.
 
-> Ojo: la pestaña **Live** muestra las piezas en orden inverso, así que ahí la
-> última del array sale primera.
+El orden de cada pestaña (incluida **Live**) es el del array: si querés que Live
+arranque por otra pieza, movés esa línea más arriba o más abajo.
 
 ## Agregar una pieza
 
